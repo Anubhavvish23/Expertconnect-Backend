@@ -13,7 +13,13 @@ const pool = new Pool({
 const port = process.env.PORT || 3000;
 const cors_origin = process.env.CORS_ORIGIN;
 
-app.use(cors(cors_origin ? { origin: cors_origin } : {}));
+app.use(
+    cors({
+        origin: cors_origin || '*',
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization']
+    })
+);
 app.use(express.json());
 
 app.get('/', (req, res) => {
